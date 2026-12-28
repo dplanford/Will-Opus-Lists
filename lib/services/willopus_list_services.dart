@@ -15,14 +15,18 @@ class WillOpusListServices {
     if (onCloud) {
       var map = await StorageFirebaseHelper.getMapFromJson(id);
       if (map != null) {
-        return WillOpusList.fromJson(map);
+        var list = WillOpusList.fromJson(map);
+        list.id = id;
+        return list;
       }
       return null;
     }
 
     var map = await StorageLocalHelper.getMapFromJson(id);
     if (map != null) {
-      return WillOpusList.fromJson(map);
+      var list = WillOpusList.fromJson(map);
+      list.id = id;
+      return list;
     }
     return null;
   }

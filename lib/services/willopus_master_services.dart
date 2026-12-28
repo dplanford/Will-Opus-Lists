@@ -29,14 +29,18 @@ class WillOpusMasterServices {
     if (onCloud) {
       var map = await StorageFirebaseHelper.getMapFromJson(key);
       if (map != null) {
-        return WillOpusMasterList.fromJson(map);
+        var masterList = WillOpusMasterList.fromJson(map);
+        masterList.id = key;
+        return masterList;
       }
       return null;
     }
 
     var map = await StorageLocalHelper.getMapFromJson(key);
     if (map != null) {
-      return WillOpusMasterList.fromJson(map);
+      var masterList = WillOpusMasterList.fromJson(map);
+      masterList.id = key;
+      return masterList;
     }
     return null;
   }
