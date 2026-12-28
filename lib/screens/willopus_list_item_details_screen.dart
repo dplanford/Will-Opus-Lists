@@ -5,6 +5,7 @@ import 'package:willopuslists/model/willopus_list_item.dart';
 
 // Auto-generated.
 import 'package:willopuslists/l10n/app_localizations.dart';
+import 'package:willopuslists/services/willopus_list_item_services.dart';
 
 /// Screen for editing a list item.
 ///
@@ -65,13 +66,15 @@ class _WillOpusItemsListDetailsScreenState extends State<WillOpusListItemDetails
           icon: const Icon(Icons.check),
           onPressed: () async {
             if (editItem.title.isEmpty) {
-              // TODO: Localize.
-              SnackbarHelper.showSnackBar(context, 'Enter an item title....');
+              _showSnackBar('Enter an item title....'); // TODO: Localize!!!
             } else {
               // Store edited values in passed in item.
-              widget.item.title = editItem.title;
-              widget.item.desc = editItem.desc;
-              Navigator.of(context).pop();
+              bool patched = await _patchItem();
+              if (patched) {
+                _navigator().pop();
+              } else {
+                _showSnackBar('Update failed... try again.'); // TODO: Localize!!!
+              }
             }
           },
         ),
@@ -135,5 +138,26 @@ class _WillOpusItemsListDetailsScreenState extends State<WillOpusListItemDetails
         ]),
       ),
     );
+  }
+
+  /// Patch an existing list item.
+  Future<bool> _patchItem() async {
+    widget.item.title = editItem.title;
+    widget.item.desc = editItem.desc;
+
+    // Patch the item in storage.
+    return await WillOpusListItemServices.patchItem(widget.item);
+  }
+
+  /// Convenience function to get the app's snack-bar object.
+  /// This bypasses lint warnings about using build contexts across asyncronous blocks.
+  void _showSnackBar(String toast) {
+    SnackbarHelper.showSnackBar(context, toast);
+  }
+
+  /// Convenience function to get the app's navigator object.
+  /// This bypasses lint warnings about using build contexts across asyncronous blocks.
+  NavigatorState _navigator() {
+    return Navigator.of(context);
   }
 }

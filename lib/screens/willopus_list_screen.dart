@@ -217,34 +217,4 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
     items.removeAt(indexA);
     items.insert(indexB, tmpItem);
   }
-
-  /*
-  /// Patch an existing list item.
-  /// Returns false on storage error.
-  /// TODO: Not used yet....
-  Future<_ItemSaveOutcomes> _patchItem(WillOpusListItem item) async {
-    // Allow the user to edit the item.
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => WillOpusListItemDetailsScreen(item: item),
-      ),
-    );
-
-    // TODO: Setup a way to detect cancelled here?
-    // Could set up a comparison for changes? (copy the item, then compare details update to copy?)
-
-    // Patch the item in storage.
-    bool patched = await WillOpusListItemServices.patchItem(item);
-    if (patched) {
-      return _ItemSaveOutcomes.none;
-    } else {
-      return _ItemSaveOutcomes.error;
-    }
-    /*{
-        snackBarText = AppLocalizations.of(context)!.snackbarItemUpdated;
-      } else {
-        snackBarText = AppLocalizations.of(context)!.snackbarItemUpdateFailed;
-    */
-  }
-  */
 }
