@@ -97,21 +97,13 @@ Next Try TODO:
 
 00!) Update to the newest Flutter version!!!!
 
-0!) Fix the master screen issue where saving lists doesn't seem to save their key id?
-    - works first time... create a new list & click on it to go to an empty list screen.
-    - reload (restart app, etc.), and the load from storage errors on no list onk id, even though it loaded from storage?
-
-1) Get the list screen working
-    - using reorderable tiles, but, first pass, ignoring reordering... just using them as the core widget for display!
-    - clicking on a list tile goes to the details screen
-    - saving a tile from details (add/patch)
-1a) Make sure the details screen also works!
-1b) Add the little expected three-bar icon to each re-ordable tile to indicate it can be dragged & dropped to re-order?
-    - switch list tile so clicking on main goes to details, and dragging 3-bar does re-order?
-    - list item tile widget
-    - master list item widget (later)
+1) Master screen does not correctly update list item count on main list tile
+    - add/delete a list item, return to the master screen, ans the old item count still shows.
 
 2) get re-ordering of list tiles working again...
+    - works correctly on the list screen, but does not save the new order
+    - need to patch the list with the new item order (check delete as well!)
+        - add should work already
 
 3) Small-ish things: Migrate the basics of re-ordering to the master screen & its different tiles
     - so the user can see with an expected icon that they can re-order their lists.
@@ -122,12 +114,7 @@ Next Try TODO:
 5) Rework the master screen list tiles UI to something better?
     - currently just using a quicky TextButton for each list tile!
 
-6) Add the little expected three-bar icon to each re-ordable tile to indicate it can be 
-dragged & dropped to re-order!
-    - list item tile widget
-    - master list item widget
-
-7) Maybe get to images....
+6) Maybe get to images....
     First Pass (local storage only):
         - just store local link to the image in the user's local phone
             - will the (temp?) local link returned by the Flutter image library access packages persist?
