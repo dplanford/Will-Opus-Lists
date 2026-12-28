@@ -46,7 +46,7 @@ class WillOpusListItemServices {
       return item.id;
     }
 
-    item.id = await StorageFirebaseHelper.addObject(item.toJson());
+    item.id = await StorageLocalHelper.addObject(item.toJson());
     return item.id;
   }
 

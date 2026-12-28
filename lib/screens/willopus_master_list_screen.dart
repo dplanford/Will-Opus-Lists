@@ -51,7 +51,7 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
   AppBar _appbar() {
     return AppBar(
       backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-      title: Center(child: Text(AppLocalizations.of(context)!.appTitle)),
+      title: Center(child: Text(_appLocalizations()!.appTitle)),
       actions: [
         if (!isLoading)
           IconButton(
@@ -94,11 +94,11 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
     }
 
     if (masterList == null) {
-      return Center(child: Text(AppLocalizations.of(context)!.masterErrObj));
+      return Center(child: Text(_appLocalizations()!.masterErrObj));
     }
 
     if (lists.isEmpty) {
-      return Center(child: Text(AppLocalizations.of(context)!.masterNoLists));
+      return Center(child: Text(_appLocalizations()!.masterNoLists));
     }
 
     return ListView.separated(
@@ -176,25 +176,25 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
   Future<bool> _showDeleteListDialog(WillOpusList list) async {
     bool doDelete = false;
 
-    String deleteQuery = AppLocalizations.of(context)!.deleteQuery;
+    String deleteQuery = _appLocalizations()!.deleteQuery;
     deleteQuery = deleteQuery.replaceFirst('@', '"${list.title}"');
 
     await showDialog(
       context: context,
       builder: (context) {
         return AdaptiveAlertDialog(
-          title: Text(AppLocalizations.of(context)!.itemDeleteQuery),
+          title: Text(_appLocalizations()!.itemDeleteQuery),
           content: Text(deleteQuery),
           actions: [
             TextButton(
-              child: Text(AppLocalizations.of(context)!.cancel),
+              child: Text(_appLocalizations()!.cancel),
               onPressed: () {
                 doDelete = false;
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text(AppLocalizations.of(context)!.delete),
+              child: Text(_appLocalizations()!.delete),
               onPressed: () {
                 doDelete = true;
                 Navigator.of(context).pop();
@@ -208,10 +208,14 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
     return doDelete;
   }
 
+  /// Convenience function to get the app's localization object.
+  /// This bypasses lint warnings about using build contexts across asyncronous blocks.
   AppLocalizations? _appLocalizations() {
     return AppLocalizations.of(context);
   }
 
+  /// Convenience function to get the app's snack-bar object.
+  /// This bypasses lint warnings about using build contexts across asyncronous blocks.
   void _showSnackBar(String toast) {
     SnackbarHelper.showSnackBar(context, toast);
   }

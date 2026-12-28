@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
 import 'package:reorderables/reorderables.dart';
-import 'package:willopuslists/helper/snackbar_helper.dart';
 
 import 'package:willopuslists/model/willopus_list.dart';
 import 'package:willopuslists/model/willopus_list_item.dart';
+import 'package:willopuslists/helper/snackbar_helper.dart';
 import 'package:willopuslists/helper/willopus_list_helper.dart';
 import 'package:willopuslists/services/willopus_list_item_services.dart';
 import 'package:willopuslists/services/willopus_list_services.dart';
 import 'package:willopuslists/widgets/adaptive_circular_indicator.dart';
+import 'package:willopuslists/widgets/willopus_list_item_tile.dart';
 import 'package:willopuslists/screens/willopus_list_item_details_screen.dart';
 
 // Auto-generated
 import 'package:willopuslists/l10n/app_localizations.dart';
-import 'package:willopuslists/widgets/willopus_list_item_tile.dart';
 
 enum _ItemSaveOutcomes { saved, cancelled, error }
 
@@ -116,7 +116,7 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
             child: ReorderableTable(
               onReorder: (a, int b) {
                 setState(() {
-                  WillOpusListHelper.reorderListTiles(a, b);
+                  _reorderListTiles(a, b);
                 });
               },
               children: _listItems(),
@@ -209,6 +209,13 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
     }
 
     return _ItemSaveOutcomes.error;
+  }
+
+  /// Reorder 2 item tiles by their indexes in the list of items.
+  void _reorderListTiles(int indexA, int indexB) {
+    var tmpItem = items[indexA];
+    items.removeAt(indexA);
+    items.insert(indexB, tmpItem);
   }
 
   /*

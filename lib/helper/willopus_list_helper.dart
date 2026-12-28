@@ -21,15 +21,4 @@ class WillOpusListHelper {
     }
     return items;
   }
-
-  static void reorderListTiles(int indexA, int indexB) {
-    // TODO: Need to move this to the list screen? So it can access the screen's current list,
-
-    // TODO: Check if this works? My brain wants to say it should insert at indexB-1,
-    // to handle the removed item?
-
-    //var tmpItem = itemsList[indexA];
-    //itemsList.removeAt(indexA);
-    //itemsList.insert(indexB, tmpItem);
-  }
 }
