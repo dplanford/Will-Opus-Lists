@@ -15,7 +15,7 @@ import 'package:willopuslists/screens/willopus_list_item_details_screen.dart';
 import 'package:willopuslists/l10n/app_localizations.dart';
 import 'package:willopuslists/widgets/willopus_list_item_tile.dart';
 
-enum _ItemSaveOutcomes { none, cancelled, error }
+enum _ItemSaveOutcomes { saved, cancelled, error }
 
 /// Screen for displaying/updating a list of task items.
 ///
@@ -77,7 +77,7 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 String snackbarText = '';
                 switch (added) {
-                  case _ItemSaveOutcomes.none:
+                  case _ItemSaveOutcomes.saved:
                     snackbarText = AppLocalizations.of(context)!.snackbarItemAdded;
                     break;
                   case _ItemSaveOutcomes.error:
@@ -153,7 +153,7 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
     });
   }
 
-  /// return the list of items to display.
+  /// return the current list of items to display.
   List<ReorderableTableRow> _listItems() {
     List<ReorderableTableRow> tableRows = [];
     for (var item in items) {
@@ -204,13 +204,14 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
         setState(() {
           items.insert(0, newItem);
         });
-        return _ItemSaveOutcomes.none;
+        return _ItemSaveOutcomes.saved;
       }
     }
 
     return _ItemSaveOutcomes.error;
   }
 
+  /*
   /// Patch an existing list item.
   /// Returns false on storage error.
   /// TODO: Not used yet....
@@ -238,4 +239,5 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
         snackBarText = AppLocalizations.of(context)!.snackbarItemUpdateFailed;
     */
   }
+  */
 }

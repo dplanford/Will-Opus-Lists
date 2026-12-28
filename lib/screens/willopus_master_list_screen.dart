@@ -97,7 +97,7 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
       return Center(child: Text(AppLocalizations.of(context)!.masterErrObj));
     }
 
-    if (lists.length <= 0) {
+    if (lists.isEmpty) {
       return Center(child: Text(AppLocalizations.of(context)!.masterNoLists));
     }
 
@@ -110,14 +110,14 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
           if (editedList != null) {
             bool patched = await WillOpusListServices.patchList(editedList);
             if (patched) {
-              String toast = AppLocalizations.of(context)!.snackbarListUpdated;
+              String toast = _appLocalizations()!.snackbarListUpdated;
               toast = toast.replaceFirst('@', list.title);
-              SnackbarHelper.showSnackBar(context, toast);
+              _showSnackBar(toast);
               setState(() {});
             } else {
-              String toast = AppLocalizations.of(context)!.snackbarListUpdateErr;
+              String toast = _appLocalizations()!.snackbarListUpdateErr;
               toast = toast.replaceFirst('@', list.title);
-              SnackbarHelper.showSnackBar(context, toast);
+              _showSnackBar(toast);
             }
           }
         },
@@ -130,17 +130,17 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
             masterList!.listsIds.remove(list.id);
             bool patched = await WillOpusMasterServices.patchMasterList(masterList!);
             if (patched) {
-              String toast = AppLocalizations.of(context)!.snackbarListDeleted;
+              String toast = _appLocalizations()!.snackbarListDeleted;
               toast = toast.replaceFirst('@', list.title);
-              SnackbarHelper.showSnackBar(context, toast);
+              _showSnackBar(toast);
               setState(() {
                 // Remove the list's display tile.
                 lists.remove(list);
               });
             } else {
-              String toast = AppLocalizations.of(context)!.snackbarListDeleteErr;
+              String toast = _appLocalizations()!.snackbarListDeleteErr;
               toast = toast.replaceFirst('@', list.title);
-              SnackbarHelper.showSnackBar(context, toast);
+              _showSnackBar(toast);
             }
           }
         },
@@ -153,7 +153,7 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
   Future<void> _fetchData() async {
     masterList = await WillOpusMasterListHelper.getMaster();
     if (masterList != null) {
-      masterList!.listsIds.forEach((id) async {
+      for (final id in masterList!.listsIds) {
         var list = await WillOpusListServices.getList(id);
         if (list != null) {
           lists.add(list);
@@ -161,11 +161,11 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
           // Add a dummy object in case of load object error, so the displayed objects
           // and the master list of object keys match.
           lists.add(WillOpusList(
-            title: AppLocalizations.of(context)!.baseError,
-            desc: AppLocalizations.of(context)!.masterMissingListForId,
+            title: _appLocalizations()!.baseError,
+            desc: _appLocalizations()!.masterMissingListForId,
           ));
         }
-      });
+      }
     }
 
     setState(() {
@@ -177,7 +177,7 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
     bool doDelete = false;
 
     String deleteQuery = AppLocalizations.of(context)!.deleteQuery;
-    deleteQuery = deleteQuery.replaceFirst('@', '\"${list.title}\"');
+    deleteQuery = deleteQuery.replaceFirst('@', '"${list.title}"');
 
     await showDialog(
       context: context,
@@ -206,5 +206,13 @@ class _WillOpusMasterListScreenState extends State<WillOpusMasterListScreen> {
     );
 
     return doDelete;
+  }
+
+  AppLocalizations? _appLocalizations() {
+    return AppLocalizations.of(context);
+  }
+
+  void _showSnackBar(String toast) {
+    SnackbarHelper.showSnackBar(context, toast);
   }
 }

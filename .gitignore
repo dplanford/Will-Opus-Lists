@@ -50,3 +50,4 @@ analysis_options.yaml
 /web
 willopuslists.iml
 /windows
+.vscode/launch.json

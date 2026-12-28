@@ -16,7 +16,7 @@ class AdaptiveCircularProgressIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (Theme.of(context).platform == TargetPlatform.iOS) {
-      return CupertinoActivityIndicator(radius: this.radius);
+      return CupertinoActivityIndicator(radius: radius);
     }
     return CircularProgressIndicator(strokeWidth: strokeWidth);
   }
