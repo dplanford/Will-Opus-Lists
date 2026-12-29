@@ -98,11 +98,7 @@ Next Try TODO:
 00!) Update to the newest Flutter version!!!!
 
 1) get re-ordering of list tiles (fully) working again... mostly good with bugs!
-    - works correctly on the list screen, but does not save the new item order...
-        - need to update the list object's object list of ids order, along with the display object reorder!
-            - and then also patch the core list object in storage!
-    - check delete items patching list correctly!
-        - delete might just be failing on loading objects with missing id keys?
+    - delete is failing to patch the list object correctly, leaving lost ids/keys!
 
 2) Master screen does not correctly update list item count on main list tile
     - add/delete a list item, return to the master screen, ans the old item count still shows.

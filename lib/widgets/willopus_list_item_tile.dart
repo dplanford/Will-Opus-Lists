@@ -13,12 +13,12 @@ import 'package:willopuslists/l10n/app_localizations.dart';
 ///
 class WillOpusListItemTile extends StatefulWidget {
   final WillOpusListItem item;
-  final void Function()? refreshParent;
+  final void Function()? removeFromParent;
 
   const WillOpusListItemTile({
     super.key,
     required this.item,
-    this.refreshParent,
+    this.removeFromParent,
   });
 
   @override
@@ -83,16 +83,16 @@ class _WillOpusListItemTileState extends State<WillOpusListItemTile> {
                   if (widget.item.isCompleted) {
                     // item tagged as completed, directly delete it.
                     await WillOpusListItemServices.deleteItem(widget.item);
-                    if (widget.refreshParent != null) {
-                      widget.refreshParent!();
+                    if (widget.removeFromParent != null) {
+                      widget.removeFromParent!();
                     }
                   } else {
                     // not completed, make sure the user wants to delete it.
                     bool delete = await _showDeleteItemDialog();
                     if (delete) {
                       await WillOpusListItemServices.deleteItem(widget.item);
-                      if (widget.refreshParent != null) {
-                        widget.refreshParent!();
+                      if (widget.removeFromParent != null) {
+                        widget.removeFromParent!();
                       }
                     }
                   }

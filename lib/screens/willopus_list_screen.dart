@@ -164,9 +164,20 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
           key: ObjectKey(item),
           children: [
             WillOpusListItemTile(
-              item: item,
-              refreshParent: _fetchData,
-            ),
+                item: item,
+                removeFromParent: () async {
+                  // Remove the deleted item from this list.
+                  list!.itemIds.remove(item.id);
+                  // Update storage for this list object.
+                  bool listPatched = await WillOpusListServices.patchList(list!);
+                  if (!listPatched) {
+                    // TODO: ERROR handling needed!...
+                    return;
+                  }
+
+                  // then re-fetch everything...
+                  _fetchData();
+                }),
           ],
         ),
       );
