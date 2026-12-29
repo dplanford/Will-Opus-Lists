@@ -114,10 +114,12 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
           child: Container(
             color: Theme.of(context).colorScheme.inversePrimary,
             child: ReorderableTable(
-              onReorder: (a, int b) {
+              onReorder: (a, int b) async {
                 setState(() {
                   _reorderListTiles(a, b);
                 });
+                // After updating the order, update storage of the of the re-ordered id keys for this list object.
+                await WillOpusListServices.patchList(list!);
               },
               children: _listItems(),
             ),
@@ -213,8 +215,14 @@ class _WillOpusListScreenState extends State<WillOpusListScreen> {
 
   /// Reorder 2 item tiles by their indexes in the list of items.
   void _reorderListTiles(int indexA, int indexB) {
+    // reorder the visual list items.
     var tmpItem = items[indexA];
     items.removeAt(indexA);
     items.insert(indexB, tmpItem);
+
+    // To match, also re-order the list of id keys in the core local list.
+    String idA = list!.itemIds[indexA];
+    list!.itemIds.removeAt(indexA);
+    list!.itemIds.insert(indexB, idA);
   }
 }
