@@ -99,6 +99,8 @@ Next Try TODO:
 
 1) get re-ordering of list tiles (fully) working again... mostly good with bugs!
     - delete is failing to patch the list object correctly, leaving lost ids/keys!
+    - *maybe fixed??? checked in last night?
+    - *** NEED TO TEST in debugger! Check the stored list of key ids after a delete to confirm nothing lingers!!!
 
 2) Master screen does not correctly update list item count on main list tile
     - add/delete a list item, return to the master screen, ans the old item count still shows.
