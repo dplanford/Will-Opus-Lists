@@ -16,15 +16,7 @@ Future golf course data? Currently planning a simple hard-coded set for Los Alto
 Updated README.md (once I figure out the Markdown formatting ;-)
 
 <App details, blah, blah>
-
-assets/ (lib/assets? see about switching directories?)
-    - any assets (icons, images, sound files, etc.) that are local to the app's data.
-    - depending on the app setup, this directory might move (see the pubspec.yaml file for the app's specific location)
-
-lib/l10n/
-    - Language localization files. This includes one ARB file for each language.
-    - AppLocalizations.dart - this is an auto-generated code file (along with other associated files), built when getting Flutter packages.
-    - This auto-generated file is imported in any app file requiring text localization. Thus keep things in sync!
+Much of this can apply to any Flutter app I design....
 
 lib/model/
     - core data objects used by this app. While some may be purely for local app use, most are defined to be JSON encoded/decoded for storage & recovery.
@@ -37,8 +29,8 @@ lib/bloc/
     - this app currently does not use BLoC handling....
 
 lib/services/
-    - the low level data storage calls, and all core low-level server side API calls.
-        - for this app, most service calls are defined to default to local storage (using the app's local user-prefs)
+    - the low level data storage & recovery calls, and all core low-level server side API calls.
+        - for this app, currently all service calls are defined to default to local storage (using the app's local user-prefs)
         - however, most calls include an override flag to try to send the data object to a Firebase cloud setup
             - this cloud setup is not yet set up! But the core code exists as an example, and for future work.
 
@@ -52,11 +44,20 @@ lib/widgets/
 lib/screens/
     - the full screens used by the app. All should be based on a Scaffold screen wrapper, usually with an AppBar.
 
+lib/l10n/
+    - Language localization files. This includes one ARB file for each language.
+    - AppLocalizations.dart - this is an auto-generated code file, built when getting Flutter packages.
+    - This auto-generated file is imported in any app file requiring text localization. Thus keep things in sync!
+
 lib/
     - main.dart
         - the root start of the app, kept simple.
     - constants.dart
         - globally constant values, such as future Firebase server URL hooks, and default app color values.
+
+assets/ (lib/assets? see about switching directories?)
+    - any assets (icons, images, sound files, etc.) that are local to the app's data.
+    - depending on the app setup, this directory might move (see the pubspec.yaml file for the app's specific location)
 
 Project Root:
     - pubspec.yaml
@@ -85,10 +86,10 @@ shared_preferences
 flutter_localizations
     - core Flutter standard language localization support.
 
-    - there are other ways! Look back at my MrOwl setup? Switch to the loading the language file on language change, rather than current store everything in variables.
+    - there are other ways! Look back at my MrOwl setup? Switch to the loading the language file on language change, rather than current store everything in variables?
 
 uuid
-    - various tools for generating UUIDs.
+    - various tools for generating universally unique id strings.
     - used to generate random unique key strings for object reference ids.
 
 Third Party Packages:
@@ -104,6 +105,7 @@ reorderables
 Next Try TODO:
 
 00!) Update to the newest Flutter version!!!!
+    - current is 3.4.?... newest is 3.7.?!
 
 1) get re-ordering of list tiles (fully) working again... mostly good with bugs!
     - delete is failing to patch the list object correctly, leaving lost ids/keys!
