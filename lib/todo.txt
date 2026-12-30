@@ -17,7 +17,7 @@ Updated README.md (once I figure out the Markdown formatting ;-)
 
 <App details, blah, blah>
 
-root/assets/ (lib/assets? see about switching directories?)
+assets/ (lib/assets? see about switching directories?)
     - any assets (icons, images, sound files, etc.) that are local to the app's data.
     - depending on the app setup, this directory might move (see the pubspec.yaml file for the app's specific location)
 
@@ -34,6 +34,7 @@ lib/helper/
 
 lib/bloc/
     - if the app uses Flutter BLoC event/state streaming of storage calls, this is where the calls, event & state classes, and bloc repositories would be defined.
+    - this app currently does not use BLoC handling....
 
 lib/services/
     - the low level data storage calls, and all core low-level server side API calls.
@@ -43,6 +44,7 @@ lib/services/
 
 lib/menu/
     - classes & Flutter widgets dedicated for menu items & selection dialogs.
+    - So far, this app does not use dedicated menus....
 
 lib/widgets/
     - useful Flutter widgets... this includes simple things like a widget that switches between an iOS/Android styled wait spinner depending on run platform, to more complex app specific display widgets.
@@ -54,11 +56,16 @@ lib/
     - main.dart
         - the root start of the app, kept simple.
     - constants.dart
-        - globally constant values, such as Firebase server URL hooks, and default app color values.
+        - globally constant values, such as future Firebase server URL hooks, and default app color values.
 
 Project Root:
     - pubspec.yaml
         - the core Flutter build setup, defining included external packages, assets directories, and testing hooks.
+
+/appIcon - ?
+    - a place to store the 1024x1024 full sized app icon?
+        - a while back, a number of quicky free online generators would create the full set of sized app icons from a single full sized source.
+        - I don't want to github store the iOS/Android build stuff... just keep the core Flutter things. But the core app icon should be stored.
 
 =============================
 
@@ -67,7 +74,7 @@ Will-Opus List App Included Packages:
 Flutter Maintained First Party Packages:
 --------------------
 http
-    - simple access to HTTP online communication
+    - simple access to HTTP online communication.
 
 intl
     - handles basic internationalization, required for language localization.
@@ -82,6 +89,7 @@ flutter_localizations
 
 uuid
     - various tools for generating UUIDs.
+    - used to generate random unique key strings for object reference ids.
 
 Third Party Packages:
 ---------------------
@@ -103,13 +111,18 @@ Next Try TODO:
     - *** NEED TO TEST in debugger! Check the stored list of key ids after a delete to confirm nothing lingers!!!
 
 2) Master screen does not correctly update list item count on main list tile
-    - add/delete a list item, return to the master screen, ans the old item count still shows.
+    - add/delete a list item, return to the master screen, and the old item count still shows.
+    - NOTE that it does mostly work on a reload...
+        - the master screen doesn't refresh display after returning from an updated list screen
+        - upon return to the master screen, just do a refresh from storage of all the users list objects?
 
 3) Small-ish things: Migrate the basics of re-ordering to the master screen & its different tiles
-    - so the user can see with an expected icon that they can re-order their lists.
 
-4) Small thing... fix the color dialog leaving the keyboard out of focus bug.
+4) Small thing... fix the color dialog leaving the keyboard in focus (and left on screen) bug.
     - Also, perhaps make the color picker simpiler & easier to understand?
+    - perhaps start with a simple 8-16 standard color picker, with the option to switch to the current dialog
+        - with more detailed color options?
+4a) Add a color bar to the header of the list screen, matching the color selected for the list?
 
 5) Rework the master screen list tiles UI to something better?
     - currently just using a quicky TextButton for each list tile!
@@ -126,5 +139,19 @@ Next Try TODO:
                 - side thought... give the user the in-app option to store the web image locally?
                     - in case of loss of connectivity?
     - ALL first pass image stuff might plan for server storage of base64 encoded images?
+        - NOT to implement yet! Just plan for... (this is only for possible future uploading/cloud storage of full images)
     - BUT not try for it yet... first pass is just image links to local library assets, or web URL links.
  
+7) Update localization to load individual language files, rather than storing all as in-app strings?
+    - this can be done, according the the flutter localization docs.
+
+8) As an exersize, rework screens/services to use BLoC event->state streaming setup?
+
+9) Figure out Firebase authentication, enough for online storage
+    - I would then need basic syncing from local to firebase storage (and eventually the other way around!)
+        - one idea is to include a date stamp in each object, noting the time it was last changed/added?
+            - use this with the last sync time to determine which objects need to be synced? (once agin, eventually both ways)
+        - the next is to simply keep a list of keys to objects updated since the last sync
+            - stored itself as an object, local storage only
+            - faster, but does not easily translate to server syncing to local?
+        - I could do both? Date stamp each object's last update, but keep the local update list for fater syncing?
