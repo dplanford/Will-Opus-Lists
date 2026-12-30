@@ -76,6 +76,7 @@ Flutter Maintained First Party Packages:
 --------------------
 http
     - simple access to HTTP online communication.
+    - NOTE: while the app includes the potential of Firebase http storage, it currently does not actively use this plug-in.
 
 intl
     - handles basic internationalization, required for language localization.
@@ -86,7 +87,7 @@ shared_preferences
 flutter_localizations
     - core Flutter standard language localization support.
 
-    - there are other ways! Look back at my MrOwl setup? Switch to the loading the language file on language change, rather than current store everything in variables?
+    - there are other ways! Look back at my MrOwl setup? Switch to loading the language file on language change, rather than the current setup of storing everything in in-app variables?
 
 uuid
     - various tools for generating universally unique id strings.
@@ -106,6 +107,7 @@ Next Try TODO:
 
 00!) Update to the newest Flutter version!!!!
     - current is 3.4.?... newest is 3.7.?!
+    - perhaps recreate this in a newly created Flutter project? Generate a new 3.7 Flutter project, and drop all this in? Reset the bundle ids/etc., but get it working under 3.7?
 
 1) get re-ordering of list tiles (fully) working again... mostly good with bugs!
     - delete is failing to patch the list object correctly, leaving lost ids/keys!
@@ -117,8 +119,11 @@ Next Try TODO:
     - NOTE that it does mostly work on a reload...
         - the master screen doesn't refresh display after returning from an updated list screen
         - upon return to the master screen, just do a refresh from storage of all the users list objects?
+    - exiting & closing the app, then restarting it, does mostly fix it... so a display update issue?
+        - maybe just reload the master screen's list of list objects from storage upon return from a list screen?
 
 3) Small-ish things: Migrate the basics of re-ordering to the master screen & its different tiles
+    - you should be able to drag & drop re-sort the master list of lists....
 
 4) Small thing... fix the color dialog leaving the keyboard in focus (and left on screen) bug.
     - Also, perhaps make the color picker simpiler & easier to understand?
@@ -146,6 +151,8 @@ Next Try TODO:
  
 7) Update localization to load individual language files, rather than storing all as in-app strings?
     - this can be done, according the the flutter localization docs.
+    - not a big deal for this small app, but I did better in MrOwl...
+        - each language loaded for the local device setting, saving some active RAM app size.
 
 8) As an exersize, rework screens/services to use BLoC event->state streaming setup?
 
