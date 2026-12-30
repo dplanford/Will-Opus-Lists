@@ -106,8 +106,10 @@ reorderables
 Next Try TODO:
 
 00!) Update to the newest Flutter version!!!!
-    - current is 3.4.?... newest is 3.7.?!
-    - perhaps recreate this in a newly created Flutter project? Generate a new 3.7 Flutter project, and drop all this in? Reset the bundle ids/etc., but get it working under 3.7?
+    - my current is 3.47.9... newest stable is 3.50.4... Some new things suggest things up to 3.7? Though perhaps still Flutter beta?
+    - at least update to 3.5, and see what happens with my list app!
+
+01!) Ask Willow if she still has a copy of the quicky app icon she created! I don't have a copy after recreating the app....
 
 1) get re-ordering of list tiles (fully) working again... mostly good with bugs!
     - delete is failing to patch the list object correctly, leaving lost ids/keys!
